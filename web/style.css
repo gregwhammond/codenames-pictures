@@ -316,12 +316,17 @@ input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
     linear-gradient(#fff 0 0) left bottom / var(--sq) var(--sq) no-repeat,
     linear-gradient(#fff 0 0) right bottom / var(--sq) var(--sq) no-repeat;
 }
-/* Assassin mark: a thin black X from corner to corner over the picture. */
+/* Assassin mark: a thin black X from corner to corner over the picture, with
+   a 1px white edge along both sides of each line so it shows on dark pictures.
+   Both black lines are drawn over both white ones, so the white edge of one
+   line never cuts across the other where they meet. */
 .board.spy .tile.k-assassin:not(.revealed)::after, .board.over .tile.k-assassin:not(.revealed)::after {
   border: 0;
   background:
     linear-gradient(to top right, transparent calc(50% - 1px), #000 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1px), #000 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+    linear-gradient(to bottom right, transparent calc(50% - 1px), #000 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top right, transparent calc(50% - 2px), #fff calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)),
+    linear-gradient(to bottom right, transparent calc(50% - 2px), #fff calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px));
 }
 .tile.k-neutral .cover { color: #1b1b1b; }
 .tile.k-assassin .cover { text-shadow: 0 0 6px #000, 0 0 2px #000; }
@@ -584,12 +589,15 @@ body.offline::before {
     linear-gradient(#fff 0 0) left bottom / var(--sq) var(--sq) no-repeat,
     linear-gradient(#fff 0 0) right bottom / var(--sq) var(--sq) no-repeat;
 }
-/* Assassin: a thin black X from corner to corner. */
+/* Assassin: a thin black X from corner to corner with a 1px white edge, both
+   black lines over both white ones. */
 .viewer.k-assassin:not(.revealed) .viewer-pic::after {
   inset: 0;
   background:
     linear-gradient(to top right, transparent calc(50% - 1.5px), #000 calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1.5px), #000 calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), #000 calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(to top right, transparent calc(50% - 2.5px), #fff calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 2.5px), #fff calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px));
 }
 .viewer-tag {
   position: absolute;
